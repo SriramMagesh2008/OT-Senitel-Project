@@ -1,0 +1,6 @@
+asset_id,ip_address,hostname,asset_type,zone,criticality,description
+plc-01,203.0.113.10,plc-pump-01.ot.example,PLC,OT Control,high,Fictional water-pump programmable logic controller in OT Control
+hmi-01,198.51.100.140,hmi-line-01.ot.example,HMI,OT Supervisory,medium,Fictional operator human-machine interface panel
+scada-01,198.51.100.150,scada-srv-01.ot.example,SCADA server,OT Supervisory,high,Fictional supervisory control and data acquisition server
+engws-01,198.51.100.160,engws-01.ot.example,Engineering workstation,OT Supervisory,high,Fictional engineering workstation used for controller maintenance
+hist-01,198.51.100.20,historian-01.dmz.example,Historian,Industrial DMZ,medium,Fictional time-series process historian in Industrial DMZ
