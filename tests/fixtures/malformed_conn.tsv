@@ -1,0 +1,7 @@
+#separator \x09
+#unset_field	-
+#fields	ts	id.orig_h	id.resp_h	id.resp_p	proto	service
+2026-01-15T08:00:00Z	198.51.100.150	203.0.113.10	502	tcp	modbus
+2026-01-15T08:01:00Z	198.51.100.150	203.0.113.10
+2026-01-15T08:02:00Z	bad-ip	203.0.113.10	502	tcp	-
+2026-01-15T08:03:00Z	198.51.100.150	-	502	tcp	-

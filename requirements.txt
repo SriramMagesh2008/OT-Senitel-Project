@@ -1,0 +1,4 @@
+# Lightweight local requirements for OT Sentinel V1.0 (macOS / Apple Silicon)
+# Core analysis engine uses only the Python standard library; Streamlit powers the local web UI.
+streamlit>=1.32,<2.0
+-e .

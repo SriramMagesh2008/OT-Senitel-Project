@@ -1,0 +1,3 @@
+asset_id,ip_address,hostname,asset_type,zone,criticality,description
+plc-01,203.0.113.10,plc-01.ot.example,PLC,OT Control,high,Test PLC
+scada-01,198.51.100.150,scada-01.ot.example,SCADA server,OT Supervisory,high,Test SCADA

@@ -1,0 +1,9 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	conn
+#fields	ts	id.orig_h	id.resp_h	id.resp_p	proto	service	conn_state	orig_bytes	resp_bytes
+1768464000.500	198.51.100.150	203.0.113.10	502	tcp	-	SF	120	340
+2026-01-15T08:02:00Z	198.51.100.140	198.51.100.20	443	tcp	(empty)	SF	200	400
+#close	2026-01-15-08-10-00

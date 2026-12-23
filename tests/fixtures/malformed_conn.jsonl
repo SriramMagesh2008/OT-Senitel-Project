@@ -1,0 +1,8 @@
+{"ts": "2026-01-15T08:00:00Z", "id.orig_h": "198.51.100.150", "id.resp_h": "203.0.113.10", "proto": "tcp"}
+{not valid json
+["a", "list", "not", "object"]
+{"id.orig_h": "198.51.100.150", "proto": "tcp"}
+{"id.orig_h": "999.999.999.999", "id.resp_h": "203.0.113.10", "proto": "tcp"}
+{"id.orig_h": "198.51.100.150", "id.resp_h": "203.0.113.10", "id.resp_p": 70000, "proto": "tcp"}
+{"id.orig_h": "198.51.100.150", "id.resp_h": "203.0.113.10", "proto": "tcp", "orig_bytes": -5}
+{"ts": "not-a-timestamp", "id.orig_h": "198.51.100.150", "id.resp_h": "203.0.113.10", "proto": "tcp"}
