@@ -80,9 +80,12 @@ def test_environment_2_solar_substation_jsonl_with_approved_peers() -> None:
         "grid-ops,198.51.100.16/28,Regional Grid Operator,Telemetry relay,AGR-2026-1,2027-01-01\n"
     )
     zeek_jsonl = (
-        '{"ts": "2026-03-10T12:00:00Z", "id.orig_h": "172.16.10.1", "id.resp_h": "198.51.100.20", "id.resp_p": 443, "proto": "tcp", "service": "ssl"}\n'
-        '{"ts": "2026-03-10T12:01:00Z", "id.orig_h": "172.16.50.9", "id.resp_h": "172.16.10.20", "id.resp_p": 20000, "proto": "tcp", "service": null}\n'
-        '{"ts": "2026-03-10T12:02:00Z", "id.orig_h": "172.16.50.9", "id.resp_h": "172.16.10.1", "id.resp_p": 22, "proto": "tcp", "service": null}\n'
+        '{"ts": "2026-03-10T12:00:00Z", "id.orig_h": "172.16.10.1", '
+        '"id.resp_h": "198.51.100.20", "id.resp_p": 443, "proto": "tcp", "service": "ssl"}\n'
+        '{"ts": "2026-03-10T12:01:00Z", "id.orig_h": "172.16.50.9", '
+        '"id.resp_h": "172.16.10.20", "id.resp_p": 20000, "proto": "tcp", "service": null}\n'
+        '{"ts": "2026-03-10T12:02:00Z", "id.orig_h": "172.16.50.9", '
+        '"id.resp_h": "172.16.10.1", "id.resp_p": 22, "proto": "tcp", "service": null}\n'
     )
     inv = load_asset_inventory_text(assets_csv, source_name="solar.csv")
     ext = load_external_peers_text(ext_csv, source_name="solar_vendors.csv")
@@ -111,8 +114,10 @@ def test_environment_3_ipv6_manufacturing_cell() -> None:
     )
     # Use expanded IPv6 form in logs to prove normalization matches compressed inventory!
     zeek_jsonl = (
-        '{"ts": "2026-04-01T07:00:00Z", "id.orig_h": "2001:0db8:0042::0030", "id.resp_h": "2001:0db8:0042::0010", "id.resp_p": 44818, "proto": "tcp"}\n'
-        '{"ts": "2026-04-01T07:05:00Z", "id.orig_h": "2001:0db8:0042::00ff", "id.resp_h": "2001:0db8:0042::0011", "id.resp_p": 502, "proto": "tcp"}\n'
+        '{"ts": "2026-04-01T07:00:00Z", "id.orig_h": "2001:0db8:0042::0030", '
+        '"id.resp_h": "2001:0db8:0042::0010", "id.resp_p": 44818, "proto": "tcp"}\n'
+        '{"ts": "2026-04-01T07:05:00Z", "id.orig_h": "2001:0db8:0042::00ff", '
+        '"id.resp_h": "2001:0db8:0042::0011", "id.resp_p": 502, "proto": "tcp"}\n'
     )
     inv = load_asset_inventory_text(assets_csv, source_name="mfg_v6.csv")
     ing = load_connections_text(zeek_jsonl, source_name="mfg_v6.jsonl")

@@ -222,7 +222,8 @@ def analyze_connections(
             direction = DIRECTION_INBOUND
             direction_label = DIRECTION_INBOUND_LABEL
         else:
-            assert orig_asset is not None
+            if orig_asset is None:
+                raise RuntimeError("Expected an origin asset when the responder is not registered.")
             asset = orig_asset
             other_ip = resp_ip
             direction = DIRECTION_OUTBOUND
@@ -332,7 +333,9 @@ def analyze_connections(
             ubucket["resp_bytes"] += record.resp_bytes
         ubucket["connections"].append(conn_meta)
 
-    def _unreg_sort_key(item: tuple[str, str, str, str, int | None]) -> tuple[str, str, str, str, int]:
+    def _unreg_sort_key(
+        item: tuple[str, str, str, str, int | None],
+    ) -> tuple[str, str, str, str, int]:
         peer_ip, asset_ip, direction, proto, port = item
         return (peer_ip, asset_ip, direction, proto, -1 if port is None else port)
 
