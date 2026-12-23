@@ -1,3 +1,0 @@
-peer_id,ip_address_or_cidr,organization,purpose,approval_reference,valid_until
-vendor-hist-01,192.0.2.25,Example Telemetry Services Ltd,Scheduled read-only historian backup export,CHG-2026-0142,2027-06-30
-vendor-maint-net,198.51.100.240/28,Example Drive Diagnostics Corp,Approved periodic drive firmware diagnostics subnet,CHG-2026-0098,2026-12-31
