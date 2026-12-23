@@ -22,8 +22,8 @@ from __future__ import annotations
 
 import argparse
 import sys
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Sequence
 
 from otsentinel import __version__
 from otsentinel.detection import analyze_connections
@@ -71,9 +71,7 @@ def _cmd_validate(args: argparse.Namespace) -> int:
 def _cmd_analyze(args: argparse.Namespace) -> int:
     inventory = load_asset_inventory(Path(args.inventory))
     ingestion = load_connections(Path(args.input), log_format=args.format)
-    external_peers = (
-        load_external_peers(Path(args.external_peers)) if args.external_peers else None
-    )
+    external_peers = load_external_peers(Path(args.external_peers)) if args.external_peers else None
 
     if args.strict and ingestion.malformed_records:
         print(

@@ -30,12 +30,11 @@ import io
 import ipaddress
 from datetime import date
 from pathlib import Path
-from typing import Union
 
 from otsentinel.exceptions import ExternalPeerError
 from otsentinel.models import ApprovedExternalPeer, ValidationIssue, safe_source_name
 
-IPNetwork = Union[ipaddress.IPv4Network, ipaddress.IPv6Network]
+IPNetwork = ipaddress.IPv4Network | ipaddress.IPv6Network
 
 REQUIRED_COLUMNS = (
     "peer_id",

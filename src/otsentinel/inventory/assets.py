@@ -184,7 +184,8 @@ def load_asset_inventory_text(
         if normalized_ip in seen_ips:
             _record_issue(
                 row_num,
-                f"duplicate ip_address '{normalized_ip}' (first seen on line {seen_ips[normalized_ip]}).",
+                f"duplicate ip_address '{normalized_ip}' "
+                f"(first seen on line {seen_ips[normalized_ip]}).",
                 row,
             )
             continue

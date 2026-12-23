@@ -23,7 +23,7 @@ from __future__ import annotations
 
 import ipaddress
 import math
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from otsentinel.models import ConnectionRecord, safe_source_name
@@ -96,9 +96,7 @@ def _normalize_non_negative_int(value: Any, field_name: str) -> int:
     elif isinstance(value, str):
         text = value.strip()
         if not text.isdigit():
-            raise ValueError(
-                f"Field '{field_name}' must be a non-negative integer, got '{value}'."
-            )
+            raise ValueError(f"Field '{field_name}' must be a non-negative integer, got '{value}'.")
         number = int(text)
     else:
         raise ValueError(f"Field '{field_name}' must be a non-negative integer, got {value!r}.")
@@ -116,7 +114,7 @@ def _normalize_timestamp(value: Any) -> str:
         if not math.isfinite(value):
             raise ValueError(f"Field 'ts' must be finite, got {value!r}.")
         try:
-            dt = datetime.fromtimestamp(float(value), tz=timezone.utc)
+            dt = datetime.fromtimestamp(float(value), tz=UTC)
         except (OSError, OverflowError, ValueError) as exc:
             raise ValueError(f"Field 'ts' epoch value is invalid ({value!r}): {exc}") from exc
         return dt.isoformat(timespec="milliseconds").replace("+00:00", "Z")
@@ -131,7 +129,7 @@ def _normalize_timestamp(value: Any) -> str:
             if not math.isfinite(epoch):
                 raise ValueError(f"Field 'ts' must be finite, got '{value}'.")
             try:
-                dt = datetime.fromtimestamp(epoch, tz=timezone.utc)
+                dt = datetime.fromtimestamp(epoch, tz=UTC)
             except (OSError, OverflowError, ValueError) as exc:
                 raise ValueError(f"Field 'ts' epoch value is invalid ('{value}'): {exc}") from exc
             return dt.isoformat(timespec="milliseconds").replace("+00:00", "Z")
@@ -143,10 +141,7 @@ def _normalize_timestamp(value: Any) -> str:
             raise ValueError(
                 f"Field 'ts' is neither a valid epoch number nor ISO-8601 timestamp: '{value}'."
             ) from exc
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=timezone.utc)
-        else:
-            dt = dt.astimezone(timezone.utc)
+        dt = dt.replace(tzinfo=UTC) if dt.tzinfo is None else dt.astimezone(UTC)
         return dt.isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
     raise ValueError(f"Field 'ts' must be a number or string timestamp, got {value!r}.")

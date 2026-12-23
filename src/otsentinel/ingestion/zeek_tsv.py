@@ -111,7 +111,7 @@ def parse_zeek_tsv_text(text: str, source_name: str = "uploaded_conn.tsv") -> In
             )
             continue
 
-        row_map = dict(zip(field_names, columns))
+        row_map = dict(zip(field_names, columns, strict=False))
         try:
             record = normalize_zeek_record(
                 row_map,

@@ -336,8 +336,8 @@ def _page_asset_inventory() -> None:
 
     col_s, col_t, col_z = st.columns([2, 1, 1])
     query = col_s.text_input("Search by IP address, hostname, or asset ID", "")
-    types = ["All"] + sorted({a.asset_type for a in inventory.assets if a.asset_type})
-    zones = ["All"] + sorted({a.zone for a in inventory.assets if a.zone})
+    types = ["All", *sorted({a.asset_type for a in inventory.assets if a.asset_type})]
+    zones = ["All", *sorted({a.zone for a in inventory.assets if a.zone})]
     selected_type = col_t.selectbox("Filter by Asset Type", types)
     selected_zone = col_z.selectbox("Filter by Zone", zones)
 
@@ -501,7 +501,8 @@ def _page_network_log_analysis() -> None:
         st.session_state["analysis"] = analysis
         s = analysis["summary"]
         st.success(
-            f"Analysis complete: **{s['unregistered_finding_count']}** unregistered-peer finding(s) "
+            f"Analysis complete: **{s['unregistered_finding_count']}** "
+            "unregistered-peer finding(s) "
             f"across **{s['unregistered_peer_count']}** unregistered IP(s), and "
             f"**{s['approved_external_peer_count']}** approved external peer(s)."
         )
@@ -540,7 +541,9 @@ def _page_findings() -> None:
                     "Unknown Peer IP": f["unknown_peer_ip"],
                     "Plant Asset": f"{f['plant_asset_id']} ({f['plant_asset_ip']})",
                     "Direction": f["direction_label"],
-                    "Proto / Port": f"{f['proto']}/{f['dest_port'] if f['dest_port'] is not None else 'unset'}",
+                    "Proto / Port": (
+                        f"{f['proto']}/{f['dest_port'] if f['dest_port'] is not None else 'unset'}"
+                    ),
                     "Time Observed": f["first_seen"] or "—",
                     "Connections": f["connection_count"],
                     "Status": f["investigation_status"],
@@ -563,22 +566,24 @@ def _page_findings() -> None:
                 f'<div class="ot-card">'
                 f'<span class="ot-badge">{_esc(chosen["investigation_status"])}</span>'
                 f'<h4 style="margin:0.6rem 0 0.4rem">{_esc(chosen["finding_id"])} — '
-                f'Unregistered peer <code>{_esc(chosen["unknown_peer_ip"])}</code> ↔ '
-                f'{_esc(chosen["plant_asset_type"])} {_esc(chosen["plant_asset_id"])} '
-                f'(<code>{_esc(chosen["plant_asset_ip"])}</code>)</h4>'
-                f'<p><strong>Hostname:</strong> {_esc(chosen["plant_asset_hostname"])} | '
-                f'<strong>Zone:</strong> {_esc(chosen["plant_asset_zone"])}</p>'
-                f'<p><strong>Initiator (id.orig_h):</strong> <code>{_esc(chosen["initiator_ip"])}</code> | '
-                f'<strong>Responder (id.resp_h):</strong> <code>{_esc(chosen["responder_ip"])}</code> | '
-                f'<strong>Direction:</strong> {_esc(chosen["direction_label"])}</p>'
-                f'<p><strong>Protocol / Port:</strong> <code>{_esc(chosen["proto"])}/'
-                f'{_esc(chosen["dest_port"], "unset")}</code> | '
-                f'<strong>Zeek Service:</strong> {_esc(services)} | '
-                f'<strong>Bytes (Orig/Resp):</strong> {_esc(chosen["total_orig_bytes"])} / '
-                f'{_esc(chosen["total_resp_bytes"])}</p>'
-                f'<p><strong>Why flagged:</strong> {_esc(chosen["reason"])}</p>'
-                f'<p><strong>Suggested Investigation Action:</strong> '
-                f'{_esc(chosen["suggested_action"])}</p>'
+                f"Unregistered peer <code>{_esc(chosen['unknown_peer_ip'])}</code> ↔ "
+                f"{_esc(chosen['plant_asset_type'])} {_esc(chosen['plant_asset_id'])} "
+                f"(<code>{_esc(chosen['plant_asset_ip'])}</code>)</h4>"
+                f"<p><strong>Hostname:</strong> {_esc(chosen['plant_asset_hostname'])} | "
+                f"<strong>Zone:</strong> {_esc(chosen['plant_asset_zone'])}</p>"
+                f"<p><strong>Initiator (id.orig_h):</strong> "
+                f"<code>{_esc(chosen['initiator_ip'])}</code> | "
+                f"<strong>Responder (id.resp_h):</strong> "
+                f"<code>{_esc(chosen['responder_ip'])}</code> | "
+                f"<strong>Direction:</strong> {_esc(chosen['direction_label'])}</p>"
+                f"<p><strong>Protocol / Port:</strong> <code>{_esc(chosen['proto'])}/"
+                f"{_esc(chosen['dest_port'], 'unset')}</code> | "
+                f"<strong>Zeek Service:</strong> {_esc(services)} | "
+                f"<strong>Bytes (Orig/Resp):</strong> {_esc(chosen['total_orig_bytes'])} / "
+                f"{_esc(chosen['total_resp_bytes'])}</p>"
+                f"<p><strong>Why flagged:</strong> {_esc(chosen['reason'])}</p>"
+                f"<p><strong>Suggested Investigation Action:</strong> "
+                f"{_esc(chosen['suggested_action'])}</p>"
                 f"</div>",
                 unsafe_allow_html=True,
             )
@@ -605,7 +610,9 @@ def _page_findings() -> None:
                     "Approval Status": a["approval_validity"],
                     "Plant Asset": f"{a['plant_asset_id']} ({a['plant_asset_ip']})",
                     "Direction": a["direction_label"],
-                    "Proto / Port": f"{a['proto']}/{a['dest_port'] if a['dest_port'] is not None else 'unset'}",
+                    "Proto / Port": (
+                        f"{a['proto']}/{a['dest_port'] if a['dest_port'] is not None else 'unset'}"
+                    ),
                     "Connections": a["connection_count"],
                 }
                 for a in approved
@@ -662,7 +669,8 @@ def _page_reports() -> None:
     st.subheader("Report Privacy & Safety Checks")
     st.markdown(
         "- No local macOS absolute paths are embedded in any export.\n"
-        "- HTML reports escape all untrusted fields and load zero external scripts, fonts, or APIs.\n"
+        "- HTML reports escape all untrusted fields and load zero external scripts, "
+        "fonts, or APIs.\n"
         "- CSV exports guard against spreadsheet formula injection.\n"
         "- All processing happens locally inside this Python session."
     )

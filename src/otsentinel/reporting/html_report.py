@@ -145,9 +145,21 @@ tbody tr:hover { background: #1d2c3f; }
   border: 1px solid transparent;
   white-space: nowrap;
 }
-.badge-red { background: var(--red-bg); color: var(--red-ink); border-color: var(--red-line); }
-.badge-amber { background: var(--amber-bg); color: var(--amber-ink); border-color: var(--amber-line); }
-.badge-green { background: var(--green-bg); color: var(--green-ink); border-color: var(--green-line); }
+.badge-red {
+  background: var(--red-bg);
+  color: var(--red-ink);
+  border-color: var(--red-line);
+}
+.badge-amber {
+  background: var(--amber-bg);
+  color: var(--amber-ink);
+  border-color: var(--amber-line);
+}
+.badge-green {
+  background: var(--green-bg);
+  color: var(--green-ink);
+  border-color: var(--green-line);
+}
 .finding-card {
   border: 1px solid var(--line);
   border-left: 4px solid var(--red-ink);
@@ -234,23 +246,32 @@ def _render_findings(findings: list[dict[str, Any]]) -> str:
             '<div class="finding-head">'
             f'<span class="finding-title"><span class="mono">{_esc(item.get("finding_id"))}</span>'
             f' — Unregistered peer <span class="mono">{_esc(item.get("unknown_peer_ip"))}</span>'
-            f' &harr; {asset_label}</span>'
+            f" &harr; {asset_label}</span>"
             f'<span class="badge badge-red">{_esc(item.get("investigation_status"))}</span>'
             "</div>"
             '<div class="finding-grid">'
-            f'<div><strong>Plant Asset Hostname:</strong> {_esc(item.get("plant_asset_hostname"))}</div>'
-            f'<div><strong>Plant Asset Type:</strong> {_esc(item.get("plant_asset_type"))}</div>'
-            f'<div><strong>Initiator (id.orig_h):</strong> <span class="mono">{_esc(item.get("initiator_ip"))}</span></div>'
-            f'<div><strong>Responder (id.resp_h):</strong> <span class="mono">{_esc(item.get("responder_ip"))}</span></div>'
-            f'<div><strong>Direction:</strong> {_esc(item.get("direction_label"))}</div>'
-            f'<div><strong>Proto / Dest Port:</strong> <span class="mono">{_esc(item.get("proto"))} / {_esc(item.get("dest_port"), "unset")}</span></div>'
-            f'<div><strong>Zeek Service:</strong> {_esc(service_text)}</div>'
-            f'<div><strong>Connections:</strong> {_esc(item.get("connection_count"))} (states: {_esc(conn_states)})</div>'
-            f'<div><strong>Bytes (Orig / Resp):</strong> <span class="mono">{_esc(item.get("total_orig_bytes"))} / {_esc(item.get("total_resp_bytes"))}</span></div>'
+            f"<div><strong>Plant Asset Hostname:</strong> "
+            f"{_esc(item.get('plant_asset_hostname'))}</div>"
+            f"<div><strong>Plant Asset Type:</strong> {_esc(item.get('plant_asset_type'))}</div>"
+            f"<div><strong>Initiator (id.orig_h):</strong> "
+            f'<span class="mono">{_esc(item.get("initiator_ip"))}</span></div>'
+            f"<div><strong>Responder (id.resp_h):</strong> "
+            f'<span class="mono">{_esc(item.get("responder_ip"))}</span></div>'
+            f"<div><strong>Direction:</strong> {_esc(item.get('direction_label'))}</div>"
+            f"<div><strong>Proto / Dest Port:</strong> "
+            f'<span class="mono">{_esc(item.get("proto"))} / '
+            f"{_esc(item.get('dest_port'), 'unset')}</span></div>"
+            f"<div><strong>Zeek Service:</strong> {_esc(service_text)}</div>"
+            f"<div><strong>Connections:</strong> "
+            f"{_esc(item.get('connection_count'))} (states: {_esc(conn_states)})</div>"
+            f'<div><strong>Bytes (Orig / Resp):</strong> <span class="mono">'
+            f"{_esc(item.get('total_orig_bytes'))} / "
+            f"{_esc(item.get('total_resp_bytes'))}</span></div>"
             f'<div><strong>Time Observed:</strong> <span class="mono">{time_window}</span></div>'
             "</div>"
-            f'<p><strong>Why flagged:</strong> {_esc(item.get("reason"))}</p>'
-            f'<p><strong>Suggested Investigation Action:</strong> {_esc(item.get("suggested_action"))}</p>'
+            f"<p><strong>Why flagged:</strong> {_esc(item.get('reason'))}</p>"
+            f"<p><strong>Suggested Investigation Action:</strong> "
+            f"{_esc(item.get('suggested_action'))}</p>"
             "<details><summary>Supporting Zeek connection records (JSON)</summary>"
             f"<pre>{evidence_json}</pre></details>"
             "</article>"
@@ -277,9 +298,11 @@ def _render_approved_table(approved: list[dict[str, Any]]) -> str:
             f'<td class="mono">{_esc(item.get("approval_reference"))}</td>'
             f'<td class="mono">{_esc(item.get("valid_until"), "none")}</td>'
             f'<td><span class="badge {badge_cls}">{_esc(validity)}</span></td>'
-            f'<td class="mono">{_esc(item.get("plant_asset_id"))} ({_esc(item.get("plant_asset_ip"))})</td>'
+            f'<td class="mono">{_esc(item.get("plant_asset_id"))} '
+            f"({_esc(item.get('plant_asset_ip'))})</td>"
             f"<td>{_esc(item.get('direction_label'))}</td>"
-            f'<td class="mono">{_esc(item.get("proto"))}/{_esc(item.get("dest_port"), "unset")}</td>'
+            f'<td class="mono">{_esc(item.get("proto"))}/'
+            f"{_esc(item.get('dest_port'), 'unset')}</td>"
             f"<td>{_esc(services)}</td>"
             f"<td>{_esc(item.get('connection_count'))}</td>"
             "</tr>"
@@ -359,6 +382,10 @@ def render_html_report(analysis: dict[str, Any]) -> str:
     unreg_cls = " unreg" if summary.get("unregistered_peer_count", 0) else " ok"
     approved_cls = " approved" if summary.get("approved_external_peer_count", 0) else ""
     limitations_html = "".join(f"<li>{_esc(item)}</li>" for item in analysis.get("limitations", []))
+    issues_html = _render_issues_table(
+        analysis.get("malformed_records", []),
+        "No malformed Zeek log records reported.",
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -372,14 +399,17 @@ def render_html_report(analysis: dict[str, Any]) -> str:
   <header>
     <div class="container">
       <h1>OT Sentinel — Unregistered Peer Analysis Report</h1>
-      <p class="tagline">Offline identification of unregistered endpoints communicating with registered plant assets</p>
+      <p class="tagline">Offline identification of unregistered endpoints communicating with
+        registered plant assets</p>
       {banner_html}
       <div class="meta-strip">
         <span><strong>Plant Inventory:</strong> <span class="mono">{_esc(inv_name)}</span></span>
-        <span><strong>Zeek Log:</strong> <span class="mono">{_esc(log_name)}</span> ({_esc(meta.get('log_format'))})</span>
-        <span><strong>Approved External Register:</strong> <span class="mono">{_esc(ext_name)}</span></span>
+        <span><strong>Zeek Log:</strong> <span class="mono">{_esc(log_name)}</span>
+          ({_esc(meta.get("log_format"))})</span>
+        <span><strong>Approved External Register:</strong>
+          <span class="mono">{_esc(ext_name)}</span></span>
         <span><strong>Time Window:</strong> <span class="mono">{time_range}</span></span>
-        <span><strong>Schema:</strong> v{_esc(analysis.get('schema_version'))}</span>
+        <span><strong>Schema:</strong> v{_esc(analysis.get("schema_version"))}</span>
       </div>
     </div>
   </header>
@@ -399,14 +429,38 @@ def render_html_report(analysis: dict[str, Any]) -> str:
     <section id="summary">
       <h2>Executive Summary</h2>
       <div class="kpi-grid">
-        <div class="kpi ok"><div class="value">{_esc(summary.get('registered_plant_asset_count', 0))}</div><div class="label">Registered Plant Assets</div></div>
-        <div class="kpi"><div class="value">{_esc(summary.get('observed_device_count', 0))}</div><div class="label">Observed Devices (IPs)</div></div>
-        <div class="kpi{unreg_cls}"><div class="value">{_esc(summary.get('unregistered_peer_count', 0))}</div><div class="label">Unregistered Peers</div></div>
-        <div class="kpi{approved_cls}"><div class="value">{_esc(summary.get('approved_external_peer_count', 0))}</div><div class="label">Approved External Peers</div></div>
-        <div class="kpi"><div class="value">{_esc(summary.get('connections_involving_plant_assets', 0))}</div><div class="label">Plant-Asset Connections</div></div>
-        <div class="kpi"><div class="value">{_esc(summary.get('registered_asset_communication_count', 0))}</div><div class="label">Plant-to-Plant Connections</div></div>
-        <div class="kpi"><div class="value">{_esc(summary.get('neither_registered_connection_count', 0))}</div><div class="label">Neither Endpoint Registered</div></div>
-        <div class="kpi"><div class="value">{_esc(summary.get('malformed_record_count', 0))}</div><div class="label">Malformed Log Lines</div></div>
+        <div class="kpi ok">
+          <div class="value">{_esc(summary.get("registered_plant_asset_count", 0))}</div>
+          <div class="label">Registered Plant Assets</div>
+        </div>
+        <div class="kpi">
+          <div class="value">{_esc(summary.get("observed_device_count", 0))}</div>
+          <div class="label">Observed Devices (IPs)</div>
+        </div>
+        <div class="kpi{unreg_cls}">
+          <div class="value">{_esc(summary.get("unregistered_peer_count", 0))}</div>
+          <div class="label">Unregistered Peers</div>
+        </div>
+        <div class="kpi{approved_cls}">
+          <div class="value">{_esc(summary.get("approved_external_peer_count", 0))}</div>
+          <div class="label">Approved External Peers</div>
+        </div>
+        <div class="kpi">
+          <div class="value">{_esc(summary.get("connections_involving_plant_assets", 0))}</div>
+          <div class="label">Plant-Asset Connections</div>
+        </div>
+        <div class="kpi">
+          <div class="value">{_esc(summary.get("registered_asset_communication_count", 0))}</div>
+          <div class="label">Plant-to-Plant Connections</div>
+        </div>
+        <div class="kpi">
+          <div class="value">{_esc(summary.get("neither_registered_connection_count", 0))}</div>
+          <div class="label">Neither Endpoint Registered</div>
+        </div>
+        <div class="kpi">
+          <div class="value">{_esc(summary.get("malformed_record_count", 0))}</div>
+          <div class="label">Malformed Log Lines</div>
+        </div>
       </div>
       <p class="muted" style="margin-top:12px">
         In Zeek connection logs, <span class="mono">id.orig_h</span> is the connection originator
@@ -421,22 +475,22 @@ def render_html_report(analysis: dict[str, Any]) -> str:
         an approved external-peer register entry. They are flagged for human review — not labeled
         malicious or attributed to a vendor.
       </p>
-      {_render_findings(analysis.get('findings', []))}
+      {_render_findings(analysis.get("findings", []))}
     </section>
 
     <section id="approved">
       <h2>Approved External Peers</h2>
-      {_render_approved_table(analysis.get('approved_external_peers', []))}
+      {_render_approved_table(analysis.get("approved_external_peers", []))}
     </section>
 
     <section id="assets">
       <h2>Registered Plant Asset Inventory</h2>
-      {_render_assets_table(analysis.get('registered_assets', []))}
+      {_render_assets_table(analysis.get("registered_assets", []))}
     </section>
 
     <section id="quality">
       <h2>Validation &amp; Malformed Records</h2>
-      {_render_issues_table(analysis.get('malformed_records', []), 'No malformed Zeek log records reported.')}
+      {issues_html}
     </section>
 
     <section id="limitations">

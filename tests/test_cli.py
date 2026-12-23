@@ -69,7 +69,10 @@ def test_cli_full_v1_workflow(tmp_path: Path) -> None:
 
 
 def test_cli_error_exit_codes(tmp_path: Path, capsys) -> None:
-    assert main(["validate", "--input", str(FIXTURES / "malformed_conn.jsonl")]) == EXIT_VALIDATION_ERROR
+    assert (
+        main(["validate", "--input", str(FIXTURES / "malformed_conn.jsonl")])
+        == EXIT_VALIDATION_ERROR
+    )
     err = capsys.readouterr().err
     assert "malformed" in err.lower()
 
